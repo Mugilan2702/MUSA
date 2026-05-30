@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUSA - Web Player: Music for everyone</title>
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">
+          <i class="fa-solid fa-compact-disc wave-logo animate-spin"></i>
+          <span>MUSA</span>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" id="nav-home">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Search</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-library">
+          <i class="fa-solid fa-lines-leaning"></i>
+          <span>Your Library</span>
+        </a>
+      </nav>
+      
+      <div class="library-section">
+        <div class="library-header">
+          <div class="library-title">
+            <i class="fa-solid fa-list-ul"></i>
+            <span>Playlists</span>
+          </div>
+          <button class="add-playlist-btn" id="create-playlist-btn" title="Create Playlist">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+        
+        <div class="playlist-quick-links">
+          <div class="playlist-item active-playlist" id="playlist-liked-link">
+            <div class="playlist-icon liked-gradient">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <div class="playlist-details">
+              <span class="playlist-name">Liked Songs</span>
+              <span class="playlist-meta"><i class="fa-solid fa-thumbtack pinned-icon"></i> Playlist &bull; <span id="sidebar-liked-count">0</span> songs</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="playlists-list" id="sidebar-playlists-container">
+          <!-- Dynamic custom playlists go here -->
+        </div>
+      </div>
+      
+      <!-- Current Song Small Card in Sidebar (Spotify style when collapsed/minimized) -->
+      <div class="sidebar-footer-card" id="sidebar-song-card" style="display: none;">
+        <img src="" alt="Album Cover" id="sidebar-card-cover">
+        <div class="sidebar-card-info">
+          <span class="sidebar-card-title" id="sidebar-card-title">Song Title</span>
+          <span class="sidebar-card-artist" id="sidebar-card-artist">Artist</span>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Container -->
+    <main class="main-content">
+      
+      <!-- Sticky Navigation Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <div class="nav-arrows">
+            <button class="arrow-btn" id="arrow-prev" title="Go back"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="arrow-btn" id="arrow-next" title="Go forward"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          
+          <div class="search-bar-container" id="header-search-container" style="display: none;">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="search-input" placeholder="What do you want to listen to?" autocomplete="off">
+            <button id="search-clear-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+        
+        <div class="header-right">
+          <button class="upgrade-btn"><i class="fa-regular fa-bell"></i> Notifications</button>
+          <div class="profile-badge">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="User Avatar" class="user-avatar">
+            <span class="user-name">Guest User</span>
+            <i class="fa-solid fa-caret-down"></i>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Scrollable Main Viewport -->
+      <div class="scroll-container" id="main-scroll-container">
+        
+        <!-- ==================== PAGE: HOME ==================== -->
+        <section class="page" id="page-home">
+          <!-- Time Aware Welcome Hero -->
+          <div class="welcome-hero" id="home-welcome-hero">
+            <div class="welcome-overlay"></div>
+            <div class="welcome-content">
+              <span class="tagline">Welcome to MUSA</span>
+              <h1 id="welcome-greeting">Good Evening</h1>
+              <p>Experience ultra-premium studio-quality audio playback right in your browser.</p>
+            </div>
+          </div>
+          
+          <!-- Quick Play Grid (Top 6 Tracks) -->
+          <div class="section-container">
+            <h2 class="section-title">Recently Played</h2>
+            <div class="quick-grid" id="quick-play-grid">
+              <!-- Dynamically populated 6 items -->
+            </div>
+          </div>
+          
+          <!-- Cloudinary Featured Tracks -->
+          <div class="section-container">
+            <div class="section-header">
+              <h2 class="section-title">Featured High-Fidelity Streaming</h2>
+              <span class="section-subtitle">Cloudinary Premium Audio Sources</span>
+            </div>
+            <div class="cards-grid" id="featured-tracks-grid">
+              <!-- Dynamically populated cards -->
+            </div>
+          </div>
+          
+          <!-- Local Library Music Section -->
+          <div class="section-container">
+            <div class="section-header">
+              <h2 class="section-title">From Your Local SONGS Folder</h2>
+              <span class="section-subtitle" id="local-tracks-subtitle">Loading local files...</span>
+            </div>
+            
+            <div class="songs-table-container">
+              <table class="songs-table">
+                <thead>
+                  <tr>
+                    <th class="col-num">#</th>
+                    <th class="col-title">Title</th>
+                    <th class="col-album">Album</th>
+                    <th class="col-date"><i class="fa-regular fa-calendar"></i> Added</th>
+                    <th class="col-duration"><i class="fa-regular fa-clock"></i></th>
+                    <th class="col-action"></th>
+                  </tr>
+                </thead>
+                <tbody id="all-songs-table-body">
+                  <!-- Dynamically populated 179 local songs list -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== PAGE: SEARCH ==================== -->
+        <section class="page" id="page-search" style="display: none;">
+          <div class="search-results-section" id="search-results-section" style="display: none;">
+            <h2 class="section-title">Search Results</h2>
+            <div class="songs-table-container">
+              <table class="songs-table">
+                <thead>
+                  <tr>
+                    <th class="col-num">#</th>
+                    <th class="col-title">Title</th>
+                    <th class="col-album">Album</th>
+                    <th class="col-duration"><i class="fa-regular fa-clock"></i></th>
+                    <th class="col-action"></th>
+                  </tr>
+                </thead>
+                <tbody id="search-songs-table-body">
+                  <!-- Matching songs go here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div class="search-default-genres" id="search-genres-section">
+            <h2 class="section-title">Browse All Categories</h2>
+            <div class="genres-grid">
+              <div class="genre-card" style="--card-bg: linear-gradient(135deg, #e8115b, #bc13fe);">
+                <h3>Tamil Hits</h3>
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=150&auto=format&fit=crop&q=80" alt="Genre Art">
+              </div>
+              <div class="genre-card" style="--card-bg: linear-gradient(135deg, #158a00, #b2f200);">
+                <h3>New Releases</h3>
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=150&auto=format&fit=crop&q=80" alt="Genre Art">
+              </div>
+              <div class="genre-card" style="--card-bg: linear-gradient(135deg, #0d73ec, #00ced1);">
+                <h3>A.R. Rahman Special</h3>
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=150&auto=format&fit=crop&q=80" alt="Genre Art">
+              </div>
+              <div class="genre-card" style="--card-bg: linear-gradient(135deg, #e1118c, #ff6b6b);">
+                <h3>Anirudh Beats</h3>
+                <img src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=150&auto=format&fit=crop&q=80" alt="Genre Art">
+              </div>
+              <div class="genre-card" style="--card-bg: linear-gradient(135deg, #503750, #800080);">
+                <h3>Chill Lounge</h3>
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150&auto=format&fit=crop&q=80" alt="Genre Art">
+              </div>
+              <div class="genre-card" style="--card-bg: linear-gradient(135deg, #27856a, #20b2aa);">
+                <h3>Workout</h3>
+                <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=150&auto=format&fit=crop&q=80" alt="Genre Art">
+              </div>
+              <div class="genre-card" style="--card-bg: linear-gradient(135deg, #ba4b00, #ff8c00);">
+                <h3>Focus & Study</h3>
+                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd6a?w=150&auto=format&fit=crop&q=80" alt="Genre Art">
+              </div>
+              <div class="genre-card" style="--card-bg: linear-gradient(135deg, #7d4b32, #d2b48c);">
+                <h3>Acoustic</h3>
+                <img src="https://images.unsplash.com/photo-1482440308425-276ad0f28b19?w=150&auto=format&fit=crop&q=80" alt="Genre Art">
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== PAGE: PLAYLIST VIEW ==================== -->
+        <section class="page" id="page-playlist" style="display: none;">
+          <div class="playlist-header-banner" id="playlist-banner">
+            <div class="playlist-banner-bg" id="playlist-banner-bg"></div>
+            <div class="playlist-header-content">
+              <div class="playlist-cover-large" id="playlist-large-cover">
+                <i class="fa-solid fa-music"></i>
+              </div>
+              <div class="playlist-info-header">
+                <span class="playlist-type" id="playlist-view-type">Playlist</span>
+                <h1 class="playlist-title-display" id="playlist-view-title">Liked Songs</h1>
+                <p class="playlist-description" id="playlist-view-description">Your personal collection of liked tracks.</p>
+                <div class="playlist-owner-info">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="User Avatar" class="owner-avatar">
+                  <span class="owner-name">Guest User</span>
+                  <span class="bullet">&bull;</span>
+                  <span class="song-count" id="playlist-view-count">0 songs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="playlist-action-bar">
+            <button class="playlist-play-btn" id="playlist-action-play" title="Play Playlist">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <button class="playlist-icon-btn liked-btn" id="playlist-action-like" title="Favorite">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <button class="playlist-icon-btn" id="playlist-action-delete" title="Delete Playlist" style="display: none;">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </div>
+          
+          <div class="songs-table-container">
+            <table class="songs-table">
+              <thead>
+                <tr>
+                  <th class="col-num">#</th>
+                  <th class="col-title">Title</th>
+                  <th class="col-album">Album</th>
+                  <th class="col-date"><i class="fa-regular fa-calendar"></i> Added</th>
+                  <th class="col-duration"><i class="fa-regular fa-clock"></i></th>
+                  <th class="col-action"></th>
+                </tr>
+              </thead>
+              <tbody id="playlist-songs-table-body">
+                <!-- Dynamically populated playlist songs list -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+        
+        <!-- ==================== PAGE: LIBRARY ==================== -->
+        <section class="page" id="page-library" style="display: none;">
+          <h2 class="section-title">Your Playlists & Collection</h2>
+          <div class="library-grid" id="library-playlists-grid">
+            <!-- Liked songs banner, and other playlists as cards -->
+            <div class="library-card liked-songs-card" id="library-liked-songs-card">
+              <div class="liked-card-content">
+                <div class="heart-badge"><i class="fa-solid fa-heart"></i></div>
+                <div class="liked-text">
+                  <h3>Liked Songs</h3>
+                  <p><span id="library-liked-count-badge">0</span> liked songs</p>
+                </div>
+              </div>
+            </div>
+            <!-- Dynamic playlist cards go here -->
+          </div>
+        </section>
+        
+      </div>
+    </main>
+    
+    <!-- Right Sidebar: Equalizer Visualizer / Lyrics -->
+    <aside class="right-panel visualizer-panel" id="visualizer-sidebar" style="display: none;">
+      <div class="panel-header">
+        <h3>Now Playing Visualizer</h3>
+        <button class="panel-close-btn" id="visualizer-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="panel-content">
+        <div class="visualizer-track-card">
+          <img src="" alt="Album Cover" id="visualizer-track-cover">
+          <h4 id="visualizer-track-title">Song Title</h4>
+          <p id="visualizer-track-artist">Artist</p>
+        </div>
+        
+        <div class="visualizer-canvas-container">
+          <canvas id="visualizer-canvas"></canvas>
+          <div class="visualizer-glow"></div>
+        </div>
+        
+        <div class="lyrics-simulation">
+          <p class="lyric-line prev">MUSA Studio HD Playback</p>
+          <p class="lyric-line active" id="simulated-lyric">Pulsating Audio Equalizer active...</p>
+          <p class="lyric-line next">Feel the bass line rise</p>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Right Sidebar: Playback Queue -->
+    <aside class="right-panel queue-panel" id="queue-sidebar" style="display: none;">
+      <div class="panel-header">
+        <h3>Play Queue</h3>
+        <button class="clear-queue-btn" id="queue-clear-btn">Clear all</button>
+        <button class="panel-close-btn" id="queue-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="panel-content scrollable-panel" id="queue-songs-container">
+        <div class="queue-section">
+          <h4>Now playing</h4>
+          <div class="queue-item active-queue-item" id="queue-now-playing-item">
+            <!-- Filled dynamically -->
+          </div>
+        </div>
+        
+        <div class="queue-section">
+          <h4>Next in queue</h4>
+          <div id="queue-next-list">
+            <!-- Filled dynamically -->
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+  </div>
+  
+  <!-- Bottom Music Control Bar -->
+  <footer class="player-bar">
+    
+    <!-- Player Left: Track Details -->
+    <div class="player-left">
+      <div class="track-cover-container">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=100&auto=format&fit=crop&q=80" alt="Cover" id="player-cover">
+        <button class="cover-expand-btn" id="cover-expand" title="Expand View"><i class="fa-solid fa-chevron-up"></i></button>
+      </div>
+      <div class="track-text">
+        <div class="track-title-wrapper">
+          <span class="track-name" id="player-title">Select a song</span>
+        </div>
+        <span class="track-artist" id="player-artist">No artist selected</span>
+      </div>
+      <button class="player-like-btn" id="player-like" title="Save to Liked Songs">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <button class="player-mini-visualizer-btn" id="mini-visualizer-indicator" title="Visualizer active" style="display: none;">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+      </button>
+    </div>
+    
+    <!-- Player Center: Playback Controls & Progress Bar -->
+    <div class="player-center">
+      <div class="playback-controls">
+        <button class="control-btn" id="control-shuffle" title="Enable Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+        <button class="control-btn" id="control-prev" title="Previous Song"><i class="fa-solid fa-backward-step"></i></button>
+        <button class="play-pause-btn" id="control-play" title="Play">
+          <i class="fa-solid fa-play"></i>
+        </button>
+        <button class="control-btn" id="control-next" title="Next Song"><i class="fa-solid fa-forward-step"></i></button>
+        <button class="control-btn" id="control-repeat" title="Enable Repeat"><i class="fa-solid fa-repeat"></i><span class="repeat-badge" style="display: none;">1</span></button>
+      </div>
+      
+      <div class="progress-bar-container">
+        <span class="time-display" id="time-current">0:00</span>
+        <div class="timeline-slider-wrapper">
+          <input type="range" id="player-timeline" class="slider progress-slider" min="0" max="100" value="0">
+          <div class="slider-progress-fill" id="timeline-progress-fill" style="width: 0%;"></div>
+        </div>
+        <span class="time-display" id="time-duration">0:00</span>
+      </div>
+    </div>
+    
+    <!-- Player Right: Volume and Sidebar Toggles -->
+    <div class="player-right">
+      <button class="control-btn" id="toggle-visualizer" title="Equalizer Visualizer"><i class="fa-solid fa-chart-simple"></i></button>
+      <button class="control-btn" id="toggle-queue" title="Play Queue"><i class="fa-solid fa-list-ol"></i></button>
+      
+      <div class="volume-container">
+        <button class="control-btn" id="control-mute" title="Mute/Unmute"><i class="fa-solid fa-volume-high"></i></button>
+        <div class="volume-slider-wrapper">
+          <input type="range" id="player-volume" class="slider volume-slider" min="0" max="100" value="70">
+          <div class="slider-progress-fill" id="volume-progress-fill" style="width: 70%;"></div>
+        </div>
+      </div>
+      
+      <button class="control-btn" id="toggle-fullscreen" title="Full Screen"><i class="fa-solid fa-maximize"></i></button>
+    </div>
+    
+  </footer>
+
+  <!-- Floating Add to Playlist Modal -->
+  <div class="modal" id="playlist-modal" style="display: none;">
+    <div class="modal-overlay" id="playlist-modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add to Playlist</h3>
+        <button class="modal-close" id="playlist-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <button class="create-in-modal-btn" id="modal-create-playlist-btn">
+          <i class="fa-solid fa-plus"></i> Create new playlist
+        </button>
+        <div class="modal-playlists-list" id="modal-playlists-container">
+          <!-- Dynamically filled playlists -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Player Overlay -->
+  <div class="fullscreen-overlay" id="fullscreen-player" style="display: none;">
+    <div class="fullscreen-bg" id="fullscreen-bg"></div>
+    <button class="fs-close-btn" id="fs-close" title="Exit Full Screen"><i class="fa-solid fa-minimize"></i></button>
+    
+    <div class="fs-content">
+      <div class="fs-left">
+        <img src="" alt="Album Cover" id="fs-cover">
+      </div>
+      <div class="fs-right">
+        <span class="fs-subtitle">NOW PLAYING ON MUSA</span>
+        <h1 id="fs-title">Song Title</h1>
+        <p id="fs-artist">Artist Name</p>
+        
+        <div class="fs-progress-container">
+          <span class="time-display" id="fs-time-current">0:00</span>
+          <div class="timeline-slider-wrapper">
+            <input type="range" id="fs-player-timeline" class="slider progress-slider" min="0" max="100" value="0">
+            <div class="slider-progress-fill" id="fs-timeline-progress-fill" style="width: 0%;"></div>
+          </div>
+          <span class="time-display" id="fs-time-duration">0:00</span>
+        </div>
+        
+        <div class="fs-controls">
+          <button class="control-btn" id="fs-shuffle" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+          <button class="control-btn" id="fs-prev" title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+          <button class="play-pause-btn" id="fs-play" title="Play"><i class="fa-solid fa-play"></i></button>
+          <button class="control-btn" id="fs-next" title="Next"><i class="fa-solid fa-forward-step"></i></button>
+          <button class="control-btn" id="fs-repeat" title="Repeat"><i class="fa-solid fa-repeat"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music Database script -->
+  <script src="playlist.js"></script>
+  <!-- Player controller script -->
+  <script src="app.js"></script>
+</body>
+</html>
