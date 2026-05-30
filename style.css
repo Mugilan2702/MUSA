@@ -2034,7 +2034,7 @@ body:not(.playing) .player-mini-visualizer-btn .bar {
 }
 
 /* ==================== LOGIN VIEW STYLES ==================== */
-
+.login-wrapper {
   position: fixed;
   top: 0;
   left: 0;
